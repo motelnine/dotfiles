@@ -339,7 +339,6 @@ bindsym $mod+Mod1+space exec audacious --play-pause
 # Requires grim, slurp, and swaylock
 bindsym --release $mod+Print exec grim "$(xdg-user-dir PICTURES)/screenshot-$(date +%F-%H%M%S).png"
 bindsym --release $mod+Shift+Print exec sh -c 'grim -g "$(slurp)" "$(xdg-user-dir PICTURES)/screenshot-$(date +%F-%H%M%S).png"'
-bindsym $mod+Shift+x exec swaylock --screenshots --effect-blur 10x5 --clock
 
 
 # Configuration controls
@@ -377,8 +376,8 @@ exec --no-startup-id swaybg -i ~/Pictures/Wallpaper/ny-rain.jpg -m fill
 
 ### Idle and power management ###
 exec swaync
+bindsym $mod+Shift+x exec sh -c 'swaylock --screenshots --effect-blur 10x5 --clock & sleep 1; swaymsg "output * power off"'
 exec swayidle -w \
-    timeout 300 'swaylock -f -c 000000' \
-    timeout 600 'swaymsg "output * power off"' \
-    resume 'swaymsg "output * power on"' \
-    before-sleep 'swaylock -f -c 000000'
+    timeout 1 'pgrep -x swaylock && swaymsg "output * power off"' \
+    resume 'pgrep -x swaylock && swaymsg "output * power on"'
+
